@@ -182,6 +182,10 @@
             <p class="modal-short" id="modal-short"></p>
             <div class="modal-variants" id="modal-variants" hidden>
                 <div class="variant-field">
+                    <label class="variant-label" for="variant-equipment">Комплектация</label>
+                    <select class="variant-select" id="variant-equipment"></select>
+                </div>
+                <div class="variant-field">
                     <label class="variant-label" for="variant-brus">Брус</label>
                     <select class="variant-select" id="variant-brus"></select>
                 </div>
@@ -203,6 +207,7 @@ const modalPhoto = document.getElementById('modal-photo');
 const modalThumbs = document.getElementById('modal-thumbs');
 const modalPrice = document.getElementById('modal-price');
 const variantsBlock = document.getElementById('modal-variants');
+const equipmentSelect = document.getElementById('variant-equipment');
 const brusSelect = document.getElementById('variant-brus');
 const sizeSelect = document.getElementById('variant-size');
 
@@ -212,7 +217,9 @@ function formatPrice(value) {
 
 function updateVariantPrice(product) {
     const variant = product.variants.find(
-        v => v.brus === brusSelect.value && v.size === sizeSelect.value
+        v => v.equipment === equipmentSelect.value
+            && v.brus === brusSelect.value
+            && v.size === sizeSelect.value
     );
     modalPrice.textContent = variant ? formatPrice(variant.price) + ' ₽' : '—';
 }
@@ -224,11 +231,14 @@ function openProduct(product) {
 
     if (product.variants && product.variants.length) {
         variantsBlock.hidden = false;
+        equipmentSelect.innerHTML = '';
         brusSelect.innerHTML = '';
         sizeSelect.innerHTML = '';
+        [...new Set(product.variants.map(v => v.equipment))].forEach(c => equipmentSelect.add(new Option(c, c)));
         [...new Set(product.variants.map(v => v.brus))].forEach(b => brusSelect.add(new Option(b, b)));
         [...new Set(product.variants.map(v => v.size))].forEach(s => sizeSelect.add(new Option(s, s)));
         updateVariantPrice(product);
+        equipmentSelect.onchange = () => updateVariantPrice(product);
         brusSelect.onchange = () => updateVariantPrice(product);
         sizeSelect.onchange = () => updateVariantPrice(product);
     } else {
