@@ -39,31 +39,28 @@ body {
 
 /* Шапка */
 .site-header {
-    background: var(--surface);
-    border-bottom: 1px solid #e8e8ea;
-    position: sticky;
-    top: 0;
-    z-index: 20;
+    padding-top: 16px;
 }
 
-.header-inner {
-    display: flex;
-    align-items: center;
-    height: 60px;
+.hero-link {
+    display: block;
 }
 
-.brand {
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--text);
-    text-decoration: none;
+.hero-banner {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 340px;
+    border-radius: var(--radius);
+    object-fit: cover;
+    object-position: center top;
 }
 
 /* Навигация по категориям */
 .category-nav {
     background: var(--bg);
     position: sticky;
-    top: 60px;
+    top: 0;
     z-index: 10;
     padding: 12px 0;
 }
@@ -303,6 +300,15 @@ body {
 }
 
 @media (max-width: 700px) {
+    .site-header {
+        padding-top: 10px;
+    }
+
+    .hero-banner {
+        height: 210px;
+        object-position: left center;
+    }
+
     .modal-dialog {
         flex-direction: column;
     }
