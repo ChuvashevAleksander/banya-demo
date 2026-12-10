@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Каталог</title>
-    <link rel="stylesheet" href="style.css?v=6">
+    <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
     <header class="site-header">
@@ -398,17 +398,35 @@ document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !modal.hidden) closeModal();
 });
 
-// Подсветка активной категории при прокрутке
+// Прокрутка по категориям и подсветка активной
 const chips = document.querySelectorAll('.chip');
 const sections = document.querySelectorAll('.category-section');
-const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            chips.forEach(c => c.classList.toggle('chip--active', c.dataset.cat === entry.target.id));
-        }
+const categoryNav = document.querySelector('.category-nav');
+
+chips.forEach(chip => {
+    chip.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.getElementById(chip.dataset.cat);
+        if (!target) return;
+        const offset = (categoryNav ? categoryNav.offsetHeight : 0) + 8;
+        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+        history.replaceState(null, '', '#' + chip.dataset.cat);
     });
-}, { rootMargin: '-40% 0px -55% 0px' });
-sections.forEach(s => observer.observe(s));
+});
+
+function updateActiveChip() {
+    const offset = (categoryNav ? categoryNav.offsetHeight : 0) + 12;
+    let current = sections[0];
+    sections.forEach(section => {
+        if (section.getBoundingClientRect().top - offset <= 0) current = section;
+    });
+    chips.forEach(c => c.classList.toggle('chip--active', c.dataset.cat === current.id));
+}
+
+window.addEventListener('scroll', updateActiveChip, { passive: true });
+window.addEventListener('resize', updateActiveChip);
+updateActiveChip();
 </script>
 
 
