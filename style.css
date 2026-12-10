@@ -314,3 +314,60 @@ body {
         padding-right: 0;
     }
 }
+
+/* Подвал */
+.site-footer {
+    background: #4a573b;
+    color: #f1eee2;
+    margin-top: 48px;
+    padding: 32px 0 36px;
+}
+
+.footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 40px;
+    justify-content: space-between;
+}
+
+.footer-title {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.footer-tagline {
+    color: #c6ccb3;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.footer-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 15px;
+}
+
+.footer-line {
+    align-items: flex-start;
+    display: flex;
+    gap: 10px;
+    line-height: 1.5;
+}
+
+.footer-line svg {
+    flex: 0 0 auto;
+    margin-top: 2px;
+    opacity: 0.9;
+}
+
+.footer-phone {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.footer-phone:hover {
+    text-decoration: underline;
+}
