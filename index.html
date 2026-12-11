@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Каталог</title>
-    <link rel="stylesheet" href="style.css?v=8">
+    <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
     <header class="site-header">
@@ -297,8 +297,10 @@
                     <select class="variant-select" id="variant-size"></select>
                 </div>
             </div>
-            <span class="product-price product-price--big" id="modal-price"></span>
             <p class="modal-full" id="modal-full"></p>
+            <div class="modal-footer">
+                <span class="product-price product-price--big" id="modal-price"></span>
+            </div>
         </div>
     </div>
 </div>
@@ -309,6 +311,8 @@ const modal = document.getElementById('product-modal');
 const modalPhoto = document.getElementById('modal-photo');
 const modalThumbs = document.getElementById('modal-thumbs');
 const modalPrice = document.getElementById('modal-price');
+const modalInfo = document.querySelector('.modal-info');
+const modalGallery = document.querySelector('.modal-gallery');
 const variantsBlock = document.getElementById('modal-variants');
 const equipmentSelect = document.getElementById('variant-equipment');
 const brusSelect = document.getElementById('variant-brus');
@@ -331,6 +335,7 @@ function openProduct(product) {
     document.getElementById('modal-name').textContent = product.name;
     document.getElementById('modal-short').textContent = product.short_description || '';
     document.getElementById('modal-full').textContent = product.full_description || '';
+    modalInfo.scrollTop = 0;
 
     if (product.variants && product.variants.length) {
         variantsBlock.hidden = false;
@@ -350,9 +355,9 @@ function openProduct(product) {
     }
 
     if (product.photos.length) {
+        modalGallery.hidden = false;
         modalPhoto.src = product.photos[0];
         modalPhoto.alt = product.name;
-        modalPhoto.style.display = '';
         modalThumbs.innerHTML = '';
         product.photos.forEach((url, i) => {
             const btn = document.createElement('button');
@@ -370,7 +375,7 @@ function openProduct(product) {
             modalThumbs.appendChild(btn);
         });
     } else {
-        modalPhoto.style.display = 'none';
+        modalGallery.hidden = true;
         modalThumbs.innerHTML = '';
     }
 
