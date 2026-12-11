@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Каталог</title>
-    <link rel="stylesheet" href="style.css?v=12">
+    <link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
     <header class="site-header">
@@ -508,23 +508,45 @@ document.addEventListener('keydown', e => {
 const chips = document.querySelectorAll('.chip');
 const sections = document.querySelectorAll('.category-section');
 
+function navOffset() {
+    const nav = document.querySelector('.category-nav');
+    return (nav ? nav.offsetHeight : 0) + 8;
+}
+
 chips.forEach(chip => {
     chip.addEventListener('click', e => {
         e.preventDefault();
         const target = document.getElementById(chip.dataset.cat);
         if (!target) return;
-        const top = target.getBoundingClientRect().top + window.scrollY - 12;
+        const top = target.getBoundingClientRect().top + window.scrollY - navOffset();
         window.scrollTo({ top, behavior: 'smooth' });
         history.replaceState(null, '', '#' + chip.dataset.cat);
     });
 });
 
+function scrollChipIntoView(chip) {
+    const row = chip.closest('.chips');
+    if (!row) return;
+    const chipRect = chip.getBoundingClientRect();
+    const rowRect = row.getBoundingClientRect();
+    if (chipRect.left < rowRect.left + 8) {
+        row.scrollBy({ left: chipRect.left - rowRect.left - 24, behavior: 'smooth' });
+    } else if (chipRect.right > rowRect.right - 8) {
+        row.scrollBy({ left: chipRect.right - rowRect.right + 24, behavior: 'smooth' });
+    }
+}
+
 function updateActiveChip() {
+    const offset = navOffset();
     let current = sections[0];
     sections.forEach(section => {
-        if (section.getBoundingClientRect().top - 12 <= 0) current = section;
+        if (section.getBoundingClientRect().top - offset <= 0) current = section;
     });
-    chips.forEach(c => c.classList.toggle('chip--active', c.dataset.cat === current.id));
+    chips.forEach(c => {
+        const isActive = c.dataset.cat === current.id;
+        c.classList.toggle('chip--active', isActive);
+        if (isActive) scrollChipIntoView(c);
+    });
 }
 
 window.addEventListener('scroll', updateActiveChip, { passive: true });
