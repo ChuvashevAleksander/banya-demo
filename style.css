@@ -207,6 +207,10 @@ body {
     z-index: 3;
 }
 
+.sheet-handle {
+    display: none;
+}
+
 .modal-gallery {
     background: var(--surface);
     display: flex;
@@ -329,6 +333,16 @@ body {
     padding: 8px 18px;
 }
 
+@keyframes sheet-up {
+    from {
+        transform: translateY(100%);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
 @media (max-width: 700px) {
     .site-header {
         padding-top: 10px;
@@ -340,14 +354,36 @@ body {
     }
 
     .modal-dialog {
+        animation: sheet-up 0.28s ease-out;
+        border-radius: 20px 20px 0 0;
+        bottom: 0;
         flex-direction: column;
-        height: calc(100vh - 24px);
-        width: calc(100% - 24px);
+        height: 92vh;
+        left: 0;
+        max-height: none;
+        max-width: none;
+        top: auto;
+        transform: none;
+        width: 100%;
+    }
+
+    .sheet-handle {
+        background: #d9d9de;
+        border-radius: 3px;
+        display: block;
+        flex: 0 0 auto;
+        height: 5px;
+        margin: 8px auto 0;
+        width: 44px;
+    }
+
+    .modal-close {
+        display: none;
     }
 
     .modal-gallery {
         flex: 0 0 auto;
-        padding: 16px 16px 0;
+        padding: 8px 16px 0;
     }
 
     .modal-main-photo {

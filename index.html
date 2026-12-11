@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Каталог</title>
-    <link rel="stylesheet" href="style.css?v=9">
+    <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
     <header class="site-header">
@@ -275,6 +275,7 @@
 <div class="modal" id="product-modal" hidden>
     <div class="modal-overlay" data-close></div>
     <div class="modal-dialog" role="dialog" aria-modal="true">
+        <div class="sheet-handle" aria-hidden="true"></div>
         <button class="modal-close" data-close aria-label="Закрыть">&times;</button>
         <div class="modal-gallery">
             <img class="modal-main-photo" id="modal-photo" src="" alt="">
@@ -308,6 +309,7 @@
 <script src="products.js"></script>
 <script>
 const modal = document.getElementById('product-modal');
+const modalDialog = modal.querySelector('.modal-dialog');
 const modalPhoto = document.getElementById('modal-photo');
 const modalThumbs = document.getElementById('modal-thumbs');
 const modalPrice = document.getElementById('modal-price');
@@ -386,7 +388,44 @@ function openProduct(product) {
 function closeModal() {
     modal.hidden = true;
     document.body.style.overflow = '';
+    modalDialog.style.transition = '';
+    modalDialog.style.transform = '';
 }
+
+// Свайп вниз для закрытия шторки на мобильных
+let sheetTouchStart = null;
+
+modalDialog.addEventListener('touchstart', e => {
+    if (!window.matchMedia('(max-width: 700px)').matches) return;
+    const fromGallery = e.target.closest('.modal-gallery') || e.target.closest('.sheet-handle');
+    if (!fromGallery && modalInfo.scrollTop > 0) return;
+    sheetTouchStart = e.touches[0].clientY;
+}, { passive: true });
+
+modalDialog.addEventListener('touchmove', e => {
+    if (sheetTouchStart === null) return;
+    const dy = e.touches[0].clientY - sheetTouchStart;
+    if (dy <= 0) return;
+    e.preventDefault();
+    modalDialog.style.transition = 'none';
+    modalDialog.style.transform = `translateY(${dy}px)`;
+}, { passive: false });
+
+modalDialog.addEventListener('touchend', e => {
+    if (sheetTouchStart === null) return;
+    const dy = e.changedTouches[0].clientY - sheetTouchStart;
+    sheetTouchStart = null;
+    if (dy > 110) {
+        closeModal();
+    } else {
+        modalDialog.style.transition = 'transform 0.2s ease';
+        modalDialog.style.transform = 'translateY(0)';
+        setTimeout(() => {
+            modalDialog.style.transition = '';
+            modalDialog.style.transform = '';
+        }, 220);
+    }
+});
 
 document.querySelectorAll('.product-card').forEach(card => {
     card.addEventListener('click', async () => {
