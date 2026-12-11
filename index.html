@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Каталог</title>
-    <link rel="stylesheet" href="style.css?v=11">
+    <link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
     <header class="site-header">
@@ -507,25 +507,22 @@ document.addEventListener('keydown', e => {
 // Прокрутка по категориям и подсветка активной
 const chips = document.querySelectorAll('.chip');
 const sections = document.querySelectorAll('.category-section');
-const categoryNav = document.querySelector('.category-nav');
 
 chips.forEach(chip => {
     chip.addEventListener('click', e => {
         e.preventDefault();
         const target = document.getElementById(chip.dataset.cat);
         if (!target) return;
-        const offset = (categoryNav ? categoryNav.offsetHeight : 0) + 8;
-        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+        const top = target.getBoundingClientRect().top + window.scrollY - 12;
         window.scrollTo({ top, behavior: 'smooth' });
         history.replaceState(null, '', '#' + chip.dataset.cat);
     });
 });
 
 function updateActiveChip() {
-    const offset = (categoryNav ? categoryNav.offsetHeight : 0) + 12;
     let current = sections[0];
     sections.forEach(section => {
-        if (section.getBoundingClientRect().top - offset <= 0) current = section;
+        if (section.getBoundingClientRect().top - 12 <= 0) current = section;
     });
     chips.forEach(c => c.classList.toggle('chip--active', c.dataset.cat === current.id));
 }

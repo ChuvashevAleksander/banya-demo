@@ -56,9 +56,6 @@ body {
 /* Навигация по категориям */
 .category-nav {
     background: var(--bg);
-    position: sticky;
-    top: 0;
-    z-index: 10;
     padding: 12px 0;
 }
 
@@ -94,7 +91,7 @@ body {
 /* Секции и сетка товаров */
 .category-section {
     padding: 24px 0 8px;
-    scroll-margin-top: 64px;
+    scroll-margin-top: 16px;
 }
 
 .category-title {
