@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Каталог</title>
-    <link rel="stylesheet" href="style.css?v=10">
+    <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
     <header class="site-header">
@@ -306,6 +306,13 @@
     </div>
 </div>
 
+<div class="lightbox" id="photo-lightbox" hidden>
+    <button class="lightbox-close" id="lightbox-close" aria-label="Закрыть">&times;</button>
+    <button class="lightbox-nav lightbox-nav--prev" id="lightbox-prev" aria-label="Предыдущее фото">&lsaquo;</button>
+    <img class="lightbox-img" id="lightbox-img" src="" alt="">
+    <button class="lightbox-nav lightbox-nav--next" id="lightbox-next" aria-label="Следующее фото">&rsaquo;</button>
+</div>
+
 <script src="products.js"></script>
 <script>
 const modal = document.getElementById('product-modal');
@@ -319,6 +326,29 @@ const variantsBlock = document.getElementById('modal-variants');
 const equipmentSelect = document.getElementById('variant-equipment');
 const brusSelect = document.getElementById('variant-brus');
 const sizeSelect = document.getElementById('variant-size');
+
+const lightbox = document.getElementById('photo-lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+
+let currentPhotos = [];
+let currentPhotoIndex = 0;
+
+function openLightbox(index) {
+    if (!currentPhotos.length) return;
+    currentPhotoIndex = index;
+    lightboxImg.src = currentPhotos[currentPhotoIndex];
+    lightbox.hidden = false;
+}
+
+function closeLightbox() {
+    lightbox.hidden = true;
+}
+
+function showLightboxPhoto(delta) {
+    if (currentPhotos.length < 2) return;
+    currentPhotoIndex = (currentPhotoIndex + delta + currentPhotos.length) % currentPhotos.length;
+    lightboxImg.src = currentPhotos[currentPhotoIndex];
+}
 
 function formatPrice(value) {
     return Number(value).toLocaleString('ru-RU');
@@ -357,6 +387,8 @@ function openProduct(product) {
     }
 
     if (product.photos.length) {
+        currentPhotos = product.photos;
+        currentPhotoIndex = 0;
         modalGallery.hidden = false;
         modalPhoto.src = product.photos[0];
         modalPhoto.alt = product.name;
@@ -370,6 +402,7 @@ function openProduct(product) {
             img.alt = product.name;
             btn.appendChild(img);
             btn.addEventListener('click', () => {
+                currentPhotoIndex = i;
                 modalPhoto.src = url;
                 modalThumbs.querySelectorAll('.thumb').forEach(t => t.classList.remove('thumb--active'));
                 btn.classList.add('thumb--active');
@@ -377,6 +410,7 @@ function openProduct(product) {
             modalThumbs.appendChild(btn);
         });
     } else {
+        currentPhotos = [];
         modalGallery.hidden = true;
         modalThumbs.innerHTML = '';
     }
@@ -387,6 +421,7 @@ function openProduct(product) {
 
 function closeModal() {
     modal.hidden = true;
+    lightbox.hidden = true;
     document.body.style.overflow = '';
     modalDialog.style.transition = '';
     modalDialog.style.transform = '';
@@ -438,7 +473,34 @@ document.querySelectorAll('.product-card').forEach(card => {
 });
 
 modal.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', closeModal));
+
+modalPhoto.addEventListener('click', () => openLightbox(currentPhotoIndex));
+
+document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+document.getElementById('lightbox-prev').addEventListener('click', () => showLightboxPhoto(-1));
+document.getElementById('lightbox-next').addEventListener('click', () => showLightboxPhoto(1));
+lightbox.addEventListener('click', e => {
+    if (e.target === lightbox) closeLightbox();
+});
+
+let lightboxTouchX = null;
+lightbox.addEventListener('touchstart', e => {
+    lightboxTouchX = e.touches[0].clientX;
+}, { passive: true });
+lightbox.addEventListener('touchend', e => {
+    if (lightboxTouchX === null) return;
+    const dx = e.changedTouches[0].clientX - lightboxTouchX;
+    lightboxTouchX = null;
+    if (Math.abs(dx) > 50) showLightboxPhoto(dx < 0 ? 1 : -1);
+});
+
 document.addEventListener('keydown', e => {
+    if (!lightbox.hidden) {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') showLightboxPhoto(-1);
+        if (e.key === 'ArrowRight') showLightboxPhoto(1);
+        return;
+    }
     if (e.key === 'Escape' && !modal.hidden) closeModal();
 });
 

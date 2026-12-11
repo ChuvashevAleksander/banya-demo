@@ -227,6 +227,7 @@ body {
 
 .modal-main-photo {
     border-radius: 12px;
+    cursor: zoom-in;
     display: block;
     height: auto;
     margin: 0 auto;
@@ -331,6 +332,71 @@ body {
 .product-price--big {
     font-size: 20px;
     padding: 8px 18px;
+}
+
+/* Полноэкранный просмотр фото */
+.lightbox {
+    align-items: center;
+    background: rgba(0, 0, 0, 0.92);
+    display: flex;
+    inset: 0;
+    justify-content: center;
+    position: fixed;
+    z-index: 60;
+}
+
+.lightbox[hidden] {
+    display: none;
+}
+
+.lightbox-img {
+    border-radius: 8px;
+    max-height: 88vh;
+    max-width: 92vw;
+    object-fit: contain;
+}
+
+.lightbox-close {
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    border-radius: 50%;
+    color: #fff;
+    cursor: pointer;
+    font-size: 26px;
+    height: 44px;
+    line-height: 1;
+    position: absolute;
+    right: 16px;
+    top: 16px;
+    width: 44px;
+}
+
+.lightbox-nav {
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    border-radius: 50%;
+    color: #fff;
+    cursor: pointer;
+    font-size: 32px;
+    height: 52px;
+    line-height: 1;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 52px;
+}
+
+.lightbox-nav--prev {
+    left: 16px;
+}
+
+.lightbox-nav--next {
+    right: 16px;
+}
+
+.lightbox-close:hover,
+.lightbox-nav:hover {
+    background: rgba(255, 255, 255, 0.28);
 }
 
 @keyframes sheet-up {
