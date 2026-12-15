@@ -5,13 +5,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Каталог</title>
-    <link rel="stylesheet" href="style.css?v=14">
+    <link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
     <header class="site-header">
         <div class="container">
             <a href="/" class="hero-link">
-                <img class="hero-banner" src="header.jpg" alt="Дачная индустрия — всё для вашего дачного комфорта">
+                <div class="hero-slider" id="hero-slider">
+                    
+                    <img class="hero-banner hero-banner--active" src="media/banners/header.jpg" alt="Дачная индустрия — всё для вашего дачного комфорта">
+                    
+                </div>
             </a>
         </div>
     </header>
@@ -585,5 +589,17 @@ updateActiveChip();
             </div>
         </div>
     </footer>
+    <script>
+    (function () {
+        const slides = document.querySelectorAll('#hero-slider .hero-banner');
+        if (slides.length < 2) return;
+        let current = 0;
+        setInterval(function () {
+            slides[current].classList.remove('hero-banner--active');
+            current = (current + 1) % slides.length;
+            slides[current].classList.add('hero-banner--active');
+        }, 5000);
+    })();
+    </script>
 </body>
 </html>

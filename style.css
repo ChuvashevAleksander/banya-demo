@@ -46,11 +46,27 @@ body {
     display: block;
 }
 
-.hero-banner {
-    display: block;
-    width: 100%;
-    height: auto;
+.hero-slider {
+    aspect-ratio: 1920 / 768;
     border-radius: var(--radius);
+    overflow: hidden;
+    position: relative;
+}
+
+.hero-slider .hero-banner {
+    border-radius: 0;
+    display: block;
+    height: 100%;
+    inset: 0;
+    object-fit: cover;
+    opacity: 0;
+    position: absolute;
+    transition: opacity 0.9s ease;
+    width: 100%;
+}
+
+.hero-slider .hero-banner--active {
+    opacity: 1;
 }
 
 /* Навигация по категориям */
@@ -414,8 +430,12 @@ body {
         padding-top: 10px;
     }
 
-    .hero-banner {
+    .hero-slider {
+        aspect-ratio: auto;
         height: 210px;
+    }
+
+    .hero-slider .hero-banner {
         object-position: left center;
     }
 
