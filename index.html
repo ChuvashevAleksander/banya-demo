@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Каталог</title>
-    <link rel="stylesheet" href="style.css?v=16">
+    <link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
     <header class="site-header">
@@ -336,6 +336,44 @@ const lightboxImg = document.getElementById('lightbox-img');
 
 let currentPhotos = [];
 let currentPhotoIndex = 0;
+let galleryTimer = null;
+
+function applyModalPhoto() {
+    modalPhoto.src = currentPhotos[currentPhotoIndex];
+    modalThumbs.querySelectorAll('.thumb').forEach((t, i) => {
+        t.classList.toggle('thumb--active', i === currentPhotoIndex);
+    });
+}
+
+function setModalPhoto(index, fade) {
+    currentPhotoIndex = (index + currentPhotos.length) % currentPhotos.length;
+    if (fade) {
+        modalPhoto.style.opacity = '0';
+        setTimeout(() => {
+            applyModalPhoto();
+            modalPhoto.style.opacity = '1';
+        }, 250);
+    } else {
+        modalPhoto.style.opacity = '';
+        applyModalPhoto();
+    }
+}
+
+function stopGalleryAuto() {
+    if (galleryTimer) {
+        clearInterval(galleryTimer);
+        galleryTimer = null;
+    }
+}
+
+function startGalleryAuto() {
+    stopGalleryAuto();
+    if (currentPhotos.length < 2) return;
+    galleryTimer = setInterval(() => {
+        if (!lightbox.hidden) return;
+        setModalPhoto(currentPhotoIndex + 1, true);
+    }, 5000);
+}
 
 function openLightbox(index) {
     if (!currentPhotos.length) return;
@@ -346,12 +384,14 @@ function openLightbox(index) {
 
 function closeLightbox() {
     lightbox.hidden = true;
+    applyModalPhoto();
 }
 
 function showLightboxPhoto(delta) {
     if (currentPhotos.length < 2) return;
     currentPhotoIndex = (currentPhotoIndex + delta + currentPhotos.length) % currentPhotos.length;
     lightboxImg.src = currentPhotos[currentPhotoIndex];
+    applyModalPhoto();
 }
 
 function formatPrice(value) {
@@ -394,7 +434,7 @@ function openProduct(product) {
         currentPhotos = product.photos;
         currentPhotoIndex = 0;
         modalGallery.hidden = false;
-        modalPhoto.src = product.photos[0];
+        modalPhoto.style.opacity = '';
         modalPhoto.alt = product.name;
         modalThumbs.innerHTML = '';
         product.photos.forEach((url, i) => {
@@ -406,13 +446,12 @@ function openProduct(product) {
             img.alt = product.name;
             btn.appendChild(img);
             btn.addEventListener('click', () => {
-                currentPhotoIndex = i;
-                modalPhoto.src = url;
-                modalThumbs.querySelectorAll('.thumb').forEach(t => t.classList.remove('thumb--active'));
-                btn.classList.add('thumb--active');
+                setModalPhoto(i, false);
+                startGalleryAuto();
             });
             modalThumbs.appendChild(btn);
         });
+        applyModalPhoto();
     } else {
         currentPhotos = [];
         modalGallery.hidden = true;
@@ -421,9 +460,11 @@ function openProduct(product) {
 
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
+    startGalleryAuto();
 }
 
 function closeModal() {
+    stopGalleryAuto();
     modal.hidden = true;
     lightbox.hidden = true;
     document.body.style.overflow = '';
