@@ -431,11 +431,6 @@ body {
         padding-top: 10px;
     }
 
-    .hero-slider {
-        aspect-ratio: auto;
-        height: 210px;
-    }
-
     .hero-slider .hero-banner {
         object-position: left center;
     }
