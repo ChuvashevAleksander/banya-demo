@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Каталог</title>
-    <link rel="stylesheet" href="style.css?v=21">
+    <link rel="stylesheet" href="style.css?v=22">
 </head>
 <body>
     <header class="site-header">
@@ -22,21 +22,70 @@
     
 
 <nav class="category-nav" id="category-nav">
-    <div class="container chips">
+    <div class="container category-tiles">
         
-        <a class="chip" href="#cat-12" data-cat="cat-12">Бани и чаны</a>
+        <a class="category-tile" href="#cat-12" data-cat="cat-12">
+            <span class="category-tile-icon">
+                
+                Б
+                
+            </span>
+            <span class="category-tile-name">Бани и чаны</span>
+        </a>
         
-        <a class="chip" href="#cat-13" data-cat="cat-13">Хозблоки</a>
+        <a class="category-tile" href="#cat-13" data-cat="cat-13">
+            <span class="category-tile-icon">
+                
+                Х
+                
+            </span>
+            <span class="category-tile-name">Хозблоки</span>
+        </a>
         
-        <a class="chip" href="#cat-14" data-cat="cat-14">Беседки</a>
+        <a class="category-tile" href="#cat-14" data-cat="cat-14">
+            <span class="category-tile-icon">
+                
+                Б
+                
+            </span>
+            <span class="category-tile-name">Беседки</span>
+        </a>
         
-        <a class="chip" href="#cat-15" data-cat="cat-15">Мангалы, мангальные зоны, тандыры</a>
+        <a class="category-tile" href="#cat-15" data-cat="cat-15">
+            <span class="category-tile-icon">
+                
+                М
+                
+            </span>
+            <span class="category-tile-name">Мангалы, мангальные зоны, тандыры</span>
+        </a>
         
-        <a class="chip" href="#cat-16" data-cat="cat-16">Детские конструкции</a>
+        <a class="category-tile" href="#cat-16" data-cat="cat-16">
+            <span class="category-tile-icon">
+                
+                Д
+                
+            </span>
+            <span class="category-tile-name">Детские конструкции</span>
+        </a>
         
-        <a class="chip" href="#cat-17" data-cat="cat-17">Качели</a>
+        <a class="category-tile" href="#cat-17" data-cat="cat-17">
+            <span class="category-tile-icon">
+                
+                К
+                
+            </span>
+            <span class="category-tile-name">Качели</span>
+        </a>
         
-        <a class="chip" href="#cat-18" data-cat="cat-18">Изделия из дерева</a>
+        <a class="category-tile" href="#cat-18" data-cat="cat-18">
+            <span class="category-tile-icon">
+                
+                И
+                
+            </span>
+            <span class="category-tile-name">Изделия из дерева</span>
+        </a>
         
     </div>
 </nav>
@@ -551,7 +600,7 @@ document.addEventListener('keydown', e => {
 });
 
 // Прокрутка по категориям и подсветка активной
-const chips = document.querySelectorAll('.chip');
+const chips = document.querySelectorAll('.category-tile');
 const sections = document.querySelectorAll('.category-section');
 
 function navOffset() {
@@ -571,7 +620,7 @@ chips.forEach(chip => {
 });
 
 function scrollChipIntoView(chip) {
-    const row = chip.closest('.chips');
+    const row = chip.closest('.category-tiles');
     if (!row) return;
     const chipRect = chip.getBoundingClientRect();
     const rowRect = row.getBoundingClientRect();
@@ -590,7 +639,7 @@ function updateActiveChip() {
     });
     chips.forEach(c => {
         const isActive = c.dataset.cat === current.id;
-        c.classList.toggle('chip--active', isActive);
+        c.classList.toggle('category-tile--active', isActive);
         if (isActive) scrollChipIntoView(c);
     });
 }

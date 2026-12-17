@@ -78,39 +78,68 @@ body {
     padding: 12px 0;
 }
 
-.chips {
+.category-tiles {
     display: flex;
-    gap: 8px;
+    gap: 12px;
     overflow-x: auto;
+    padding-bottom: 4px;
     scrollbar-width: none;
 }
 
-.chips::-webkit-scrollbar {
+.category-tiles::-webkit-scrollbar {
     display: none;
 }
 
-.chip {
+.category-tile {
+    align-items: center;
+    display: flex;
     flex: 0 0 auto;
-    background: var(--surface);
-    border: 1px solid #e8e8ea;
-    border-radius: 999px;
-    color: var(--text);
-    font-size: 14px;
-    padding: 8px 16px;
+    flex-direction: column;
+    gap: 6px;
     text-decoration: none;
-    white-space: nowrap;
+    width: 76px;
 }
 
-.chip--active {
-    background: var(--text);
-    border-color: var(--text);
-    color: var(--surface);
+.category-tile-icon {
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid #e8e8ea;
+    border-radius: 16px;
+    color: var(--text-muted);
+    display: flex;
+    font-size: 22px;
+    font-weight: 700;
+    height: 60px;
+    justify-content: center;
+    overflow: hidden;
+    width: 60px;
+}
+
+.category-tile-icon img {
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+}
+
+.category-tile-name {
+    color: var(--text);
+    font-size: 12px;
+    line-height: 1.25;
+    max-height: 2.5em;
+    overflow: hidden;
+    text-align: center;
+}
+
+.category-tile--active .category-tile-icon {
+    background: #fff7e0;
+    border-color: var(--accent-dark);
+    color: var(--text);
 }
 
 /* Секции и сетка товаров */
 .category-section {
     padding: 24px 0 8px;
-    scroll-margin-top: 64px;
+    scroll-margin-top: 120px;
 }
 
 .category-title {
@@ -433,6 +462,28 @@ body {
 
     .hero-slider .hero-banner {
         object-position: left center;
+    }
+
+    .product-grid {
+        gap: 12px;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .product-photo {
+        border-radius: 12px;
+    }
+
+    .product-name {
+        font-size: 14px;
+    }
+
+    .product-short {
+        font-size: 12px;
+    }
+
+    .product-price {
+        font-size: 14px;
+        padding: 5px 10px;
     }
 
     .modal-dialog {
