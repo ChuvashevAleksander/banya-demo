@@ -197,9 +197,9 @@ body {
     background: var(--surface);
     border-radius: 20px;
     display: flex;
-    height: min(640px, calc(100vh - 40px));
+    height: min(700px, calc(100vh - 40px));
     left: 50%;
-    max-width: 960px;
+    max-width: 1080px;
     overflow: hidden;
     position: absolute;
     top: 50%;
@@ -230,11 +230,11 @@ body {
 .modal-gallery {
     background: var(--surface);
     display: flex;
-    flex: 0 0 46%;
+    flex: 0 0 52%;
     flex-direction: column;
     justify-content: center;
     min-width: 0;
-    padding: 28px;
+    padding: 24px;
 }
 
 .modal-gallery[hidden] {
@@ -247,7 +247,7 @@ body {
     display: block;
     height: auto;
     margin: 0 auto;
-    max-height: 62vh;
+    max-height: 78vh;
     object-fit: contain;
     transition: opacity 0.25s ease;
     width: 100%;
