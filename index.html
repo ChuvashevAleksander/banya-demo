@@ -377,6 +377,7 @@ function startGalleryAuto() {
 
 function openLightbox(index) {
     if (!currentPhotos.length) return;
+    stopGalleryAuto();
     currentPhotoIndex = index;
     lightboxImg.src = currentPhotos[currentPhotoIndex];
     lightbox.hidden = false;
@@ -447,7 +448,7 @@ function openProduct(product) {
             btn.appendChild(img);
             btn.addEventListener('click', () => {
                 setModalPhoto(i, false);
-                startGalleryAuto();
+                stopGalleryAuto();
             });
             modalThumbs.appendChild(btn);
         });
