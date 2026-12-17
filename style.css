@@ -49,6 +49,7 @@ body {
 .hero-slider {
     aspect-ratio: 1920 / 768;
     border-radius: var(--radius);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
     overflow: hidden;
     position: relative;
 }
@@ -138,7 +139,11 @@ body {
 
 /* Секции и сетка товаров */
 .category-section {
-    padding: 24px 0 8px;
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    margin-bottom: 18px;
+    padding: 20px;
     scroll-margin-top: 120px;
 }
 
@@ -462,6 +467,10 @@ body {
 
     .hero-slider .hero-banner {
         object-position: left center;
+    }
+
+    .category-section {
+        padding: 14px;
     }
 
     .product-grid {
