@@ -197,9 +197,9 @@ body {
     background: var(--surface);
     border-radius: 20px;
     display: flex;
-    height: min(700px, calc(100vh - 40px));
+    height: min(640px, calc(100vh - 40px));
     left: 50%;
-    max-width: 1080px;
+    max-width: 960px;
     overflow: hidden;
     position: absolute;
     top: 50%;
@@ -230,11 +230,11 @@ body {
 .modal-gallery {
     background: var(--surface);
     display: flex;
-    flex: 0 0 52%;
+    flex: 0 0 46%;
     flex-direction: column;
     justify-content: center;
     min-width: 0;
-    padding: 24px;
+    padding: 28px;
 }
 
 .modal-gallery[hidden] {
@@ -247,7 +247,7 @@ body {
     display: block;
     height: auto;
     margin: 0 auto;
-    max-height: 78vh;
+    max-height: 62vh;
     object-fit: contain;
     transition: opacity 0.25s ease;
     width: 100%;
@@ -367,9 +367,9 @@ body {
 }
 
 .lightbox-img {
-    border-radius: 8px;
-    max-height: 88vh;
-    max-width: 92vw;
+    border-radius: 6px;
+    max-height: 96vh;
+    max-width: 96vw;
     object-fit: contain;
 }
 
