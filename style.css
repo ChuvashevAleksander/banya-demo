@@ -368,9 +368,9 @@ body {
 
 .lightbox-img {
     border-radius: 6px;
-    max-height: 96vh;
-    max-width: 96vw;
+    height: 96vh;
     object-fit: contain;
+    width: 96vw;
 }
 
 .lightbox-close {
