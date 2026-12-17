@@ -166,22 +166,93 @@ body {
     flex-direction: column;
 }
 
-.product-photo {
-    aspect-ratio: 1 / 1;
+/* Мини-галерея в карточке товара */
+.card-gallery {
+    position: relative;
+}
+
+.card-slides {
     border-radius: var(--radius);
-    display: block;
+    display: flex;
     margin-bottom: 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.card-slides::-webkit-scrollbar {
+    display: none;
+}
+
+.card-slide {
+    aspect-ratio: 1 / 1;
+    flex: 0 0 100%;
     object-fit: cover;
+    scroll-snap-align: start;
     width: 100%;
 }
 
-.product-photo--empty {
+.card-slide--empty {
     align-items: center;
     background: linear-gradient(135deg, #ececee, #dedee2);
     color: var(--text-muted);
     display: flex;
     font-size: 14px;
     justify-content: center;
+}
+
+.card-nav {
+    align-items: center;
+    background: rgba(255, 255, 255, 0.85);
+    border: none;
+    border-radius: 50%;
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    font-size: 18px;
+    height: 30px;
+    justify-content: center;
+    opacity: 0;
+    position: absolute;
+    top: calc(50% - 20px);
+    transform: translateY(-50%);
+    transition: opacity 0.2s ease;
+    width: 30px;
+}
+
+.card-gallery:hover .card-nav {
+    opacity: 1;
+}
+
+.card-nav--prev {
+    left: 8px;
+}
+
+.card-nav--next {
+    right: 8px;
+}
+
+.card-dots {
+    bottom: 16px;
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+    left: 0;
+    position: absolute;
+    right: 0;
+}
+
+.card-dot {
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 3px;
+    height: 6px;
+    transition: width 0.2s ease;
+    width: 6px;
+}
+
+.card-dot--active {
+    background: #fff;
+    width: 16px;
 }
 
 .product-name {
@@ -478,7 +549,7 @@ body {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .product-photo {
+    .card-slides {
         border-radius: 12px;
     }
 
