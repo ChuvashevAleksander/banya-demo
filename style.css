@@ -413,6 +413,10 @@ body {
     white-space: pre-line;
 }
 
+.desc-toggle {
+    display: none;
+}
+
 .modal-variants {
     display: flex;
     flex-wrap: wrap;
@@ -609,6 +613,38 @@ body {
 
     .modal-info {
         padding: 16px 16px 0;
+    }
+
+    .desc-toggle {
+        align-items: center;
+        background: var(--bg);
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        display: flex;
+        font-size: 15px;
+        font-weight: 600;
+        justify-content: space-between;
+        margin-top: 16px;
+        padding: 12px 14px;
+        width: 100%;
+    }
+
+    .desc-chevron {
+        transition: transform 0.2s ease;
+    }
+
+    .desc-block.desc-open .desc-chevron {
+        transform: rotate(180deg);
+    }
+
+    .modal-full {
+        display: none;
+        margin-top: 12px;
+    }
+
+    .desc-block.desc-open .modal-full {
+        display: block;
     }
 
     .modal-footer {

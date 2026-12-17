@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Каталог</title>
-    <link rel="stylesheet" href="style.css?v=24">
+    <link rel="stylesheet" href="style.css?v=25">
 </head>
 <body>
     <header class="site-header">
@@ -429,7 +429,13 @@
                     <select class="variant-select" id="variant-size"></select>
                 </div>
             </div>
-            <p class="modal-full" id="modal-full"></p>
+            <div class="desc-block" id="desc-block">
+                <button class="desc-toggle" id="desc-toggle" type="button">
+                    <span>Описание</span>
+                    <span class="desc-chevron">▾</span>
+                </button>
+                <p class="modal-full" id="modal-full"></p>
+            </div>
             <div class="modal-footer">
                 <span class="product-price product-price--big" id="modal-price"></span>
             </div>
@@ -457,6 +463,7 @@ const variantsBlock = document.getElementById('modal-variants');
 const equipmentSelect = document.getElementById('variant-equipment');
 const brusSelect = document.getElementById('variant-brus');
 const sizeSelect = document.getElementById('variant-size');
+const descBlock = document.getElementById('desc-block');
 
 const lightbox = document.getElementById('photo-lightbox');
 const lightboxImg = document.getElementById('lightbox-img');
@@ -539,6 +546,7 @@ function openProduct(product) {
     document.getElementById('modal-name').textContent = product.name;
     document.getElementById('modal-short').textContent = product.short_description || '';
     document.getElementById('modal-full').textContent = product.full_description || '';
+    descBlock.classList.remove('desc-open');
     modalInfo.scrollTop = 0;
 
     if (product.variants && product.variants.length) {
@@ -682,6 +690,10 @@ document.querySelectorAll('.card-gallery').forEach(gallery => {
 modal.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', closeModal));
 
 modalPhoto.addEventListener('click', () => openLightbox(currentPhotoIndex));
+
+document.getElementById('desc-toggle').addEventListener('click', () => {
+    descBlock.classList.toggle('desc-open');
+});
 
 document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
 document.getElementById('lightbox-prev').addEventListener('click', () => showLightboxPhoto(-1));
