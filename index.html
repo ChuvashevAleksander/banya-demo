@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Каталог</title>
-    <link rel="stylesheet" href="style.css?v=26">
+    <link rel="stylesheet" href="style.css?v=27">
 </head>
 <body>
     <header class="site-header">
@@ -439,6 +439,10 @@
                 </button>
                 <p class="modal-full" id="modal-full"></p>
             </div>
+            <div class="related" id="related" hidden>
+                <h3 class="related-title">Похожие товары</h3>
+                <div class="related-list" id="related-list"></div>
+            </div>
             <div class="modal-footer">
                 <span class="product-price product-price--big" id="modal-price"></span>
             </div>
@@ -470,6 +474,8 @@ const equipmentSelect = document.getElementById('variant-equipment');
 const brusSelect = document.getElementById('variant-brus');
 const sizeSelect = document.getElementById('variant-size');
 const descBlock = document.getElementById('desc-block');
+const related = document.getElementById('related');
+const relatedList = document.getElementById('related-list');
 
 const lightbox = document.getElementById('photo-lightbox');
 const lightboxImg = document.getElementById('lightbox-img');
@@ -556,6 +562,45 @@ function updateVariantPrice(product) {
     modalPriceTop.textContent = text;
 }
 
+function openRelated(id) {
+    if (typeof PRODUCTS !== 'undefined' && PRODUCTS[id]) {
+        openProduct(PRODUCTS[id]);
+        return;
+    }
+    fetch(`/product/${id}/`).then(r => r.json()).then(openProduct);
+}
+
+function renderRelated(items) {
+    relatedList.innerHTML = '';
+    if (!items || !items.length) {
+        related.hidden = true;
+        return;
+    }
+    related.hidden = false;
+    items.forEach(item => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'related-card';
+        if (item.photo) {
+            const img = document.createElement('img');
+            img.className = 'related-photo';
+            img.src = item.photo;
+            img.alt = item.name;
+            card.appendChild(img);
+        }
+        const name = document.createElement('span');
+        name.className = 'related-name';
+        name.textContent = item.name;
+        card.appendChild(name);
+        const price = document.createElement('span');
+        price.className = 'related-price';
+        price.textContent = formatPrice(item.price) + ' ₽';
+        card.appendChild(price);
+        card.addEventListener('click', () => openRelated(item.id));
+        relatedList.appendChild(card);
+    });
+}
+
 function openProduct(product) {
     document.getElementById('modal-name').textContent = product.name;
     document.getElementById('modal-short').textContent = product.short_description || '';
@@ -619,6 +664,7 @@ function openProduct(product) {
 
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
+    renderRelated(product.related || []);
     startGalleryAuto();
 }
 
