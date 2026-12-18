@@ -696,12 +696,22 @@ body {
     }
 
     .modal-gallery {
+        border-radius: 20px 20px 0 0;
         flex: 0 0 auto;
-        padding: 8px 16px 0;
+        overflow: hidden;
+        padding: 0;
     }
 
     .modal-main-photo {
-        max-height: 30vh;
+        aspect-ratio: 1 / 1;
+        border-radius: 0;
+        max-height: none;
+        object-fit: cover;
+        width: 100%;
+    }
+
+    .modal-dots {
+        margin-bottom: 8px;
     }
 
     .modal-thumbs {
