@@ -33,6 +33,24 @@
             <span class="category-tile-name">Бани</span>
         </a>
         
+        <a class="category-tile" href="#cat-19" data-cat="cat-19">
+            <span class="category-tile-icon">
+                
+                Ч
+                
+            </span>
+            <span class="category-tile-name">Чаны</span>
+        </a>
+        
+        <a class="category-tile" href="#cat-20" data-cat="cat-20">
+            <span class="category-tile-icon">
+                
+                Т
+                
+            </span>
+            <span class="category-tile-name">Товары для бани</span>
+        </a>
+        
         <a class="category-tile" href="#cat-13" data-cat="cat-13">
             <span class="category-tile-icon">
                 
@@ -51,6 +69,15 @@
             <span class="category-tile-name">Беседки</span>
         </a>
         
+        <a class="category-tile" href="#cat-21" data-cat="cat-21">
+            <span class="category-tile-icon">
+                
+                М
+                
+            </span>
+            <span class="category-tile-name">Мангалы</span>
+        </a>
+        
         <a class="category-tile" href="#cat-15" data-cat="cat-15">
             <span class="category-tile-icon">
                 
@@ -58,6 +85,24 @@
                 
             </span>
             <span class="category-tile-name">Мангальные зоны</span>
+        </a>
+        
+        <a class="category-tile" href="#cat-22" data-cat="cat-22">
+            <span class="category-tile-icon">
+                
+                Т
+                
+            </span>
+            <span class="category-tile-name">Тандыры</span>
+        </a>
+        
+        <a class="category-tile" href="#cat-23" data-cat="cat-23">
+            <span class="category-tile-icon">
+                
+                К
+                
+            </span>
+            <span class="category-tile-name">Казаны</span>
         </a>
         
         <a class="category-tile" href="#cat-16" data-cat="cat-16">
@@ -85,6 +130,15 @@
                 
             </span>
             <span class="category-tile-name">Изделия из дерева</span>
+        </a>
+        
+        <a class="category-tile" href="#cat-24" data-cat="cat-24">
+            <span class="category-tile-icon">
+                
+                Т
+                
+            </span>
+            <span class="category-tile-name">Теплицы</span>
         </a>
         
     </div>
@@ -139,6 +193,24 @@
                 
                 <span class="product-price">160 000 ₽</span>
             </article>
+            
+        </div>
+    </section>
+    
+    <section class="category-section" id="cat-19">
+        <h2 class="category-title">Чаны</h2>
+        <div class="product-grid">
+            
+            <p class="empty-text">Товаров пока нет.</p>
+            
+        </div>
+    </section>
+    
+    <section class="category-section" id="cat-20">
+        <h2 class="category-title">Товары для бани</h2>
+        <div class="product-grid">
+            
+            <p class="empty-text">Товаров пока нет.</p>
             
         </div>
     </section>
@@ -229,6 +301,15 @@
         </div>
     </section>
     
+    <section class="category-section" id="cat-21">
+        <h2 class="category-title">Мангалы</h2>
+        <div class="product-grid">
+            
+            <p class="empty-text">Товаров пока нет.</p>
+            
+        </div>
+    </section>
+    
     <section class="category-section" id="cat-15">
         <h2 class="category-title">Мангальные зоны</h2>
         <div class="product-grid">
@@ -268,6 +349,24 @@
                 
                 <span class="product-price">73 000 ₽</span>
             </article>
+            
+        </div>
+    </section>
+    
+    <section class="category-section" id="cat-22">
+        <h2 class="category-title">Тандыры</h2>
+        <div class="product-grid">
+            
+            <p class="empty-text">Товаров пока нет.</p>
+            
+        </div>
+    </section>
+    
+    <section class="category-section" id="cat-23">
+        <h2 class="category-title">Казаны</h2>
+        <div class="product-grid">
+            
+            <p class="empty-text">Товаров пока нет.</p>
             
         </div>
     </section>
@@ -397,6 +496,15 @@
                 
                 <span class="product-price">6 800 ₽</span>
             </article>
+            
+        </div>
+    </section>
+    
+    <section class="category-section" id="cat-24">
+        <h2 class="category-title">Теплицы</h2>
+        <div class="product-grid">
+            
+            <p class="empty-text">Товаров пока нет.</p>
             
         </div>
     </section>
@@ -809,22 +917,12 @@ document.addEventListener('keydown', e => {
 // Прокрутка по категориям и подсветка активной
 const chips = document.querySelectorAll('.category-tile');
 const sections = document.querySelectorAll('.category-section');
+let activeChipLocked = false;
 
 function navOffset() {
     const nav = document.querySelector('.category-nav');
     return (nav ? nav.offsetHeight : 0) + 8;
 }
-
-chips.forEach(chip => {
-    chip.addEventListener('click', e => {
-        e.preventDefault();
-        const target = document.getElementById(chip.dataset.cat);
-        if (!target) return;
-        const top = target.getBoundingClientRect().top + window.scrollY - navOffset();
-        window.scrollTo({ top, behavior: 'smooth' });
-        history.replaceState(null, '', '#' + chip.dataset.cat);
-    });
-});
 
 function scrollChipIntoView(chip) {
     const row = chip.closest('.category-tiles');
@@ -838,20 +936,53 @@ function scrollChipIntoView(chip) {
     }
 }
 
-function updateActiveChip() {
-    const offset = navOffset();
-    let current = sections[0];
-    sections.forEach(section => {
-        if (section.getBoundingClientRect().top - offset <= 0) current = section;
-    });
+function setActiveChip(catId) {
     chips.forEach(c => {
-        const isActive = c.dataset.cat === current.id;
+        const isActive = c.dataset.cat === catId;
         c.classList.toggle('category-tile--active', isActive);
         if (isActive) scrollChipIntoView(c);
     });
 }
 
-window.addEventListener('scroll', updateActiveChip, { passive: true });
+function unlockActiveChip() {
+    activeChipLocked = false;
+}
+
+chips.forEach(chip => {
+    chip.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.getElementById(chip.dataset.cat);
+        if (!target) return;
+        activeChipLocked = true;
+        setActiveChip(chip.dataset.cat);
+        const top = target.getBoundingClientRect().top + window.scrollY - navOffset();
+        window.scrollTo({ top, behavior: 'smooth' });
+        history.replaceState(null, '', '#' + chip.dataset.cat);
+    });
+});
+
+function updateActiveChip() {
+    if (activeChipLocked) return;
+    const offset = navOffset();
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    let current = sections[0];
+    if (atBottom) {
+        current = sections[sections.length - 1];
+    } else {
+        sections.forEach(section => {
+            if (section.getBoundingClientRect().top - offset <= 0) current = section;
+        });
+    }
+    setActiveChip(current.id);
+}
+
+window.addEventListener('scroll', () => {
+    if (activeChipLocked) return;
+    updateActiveChip();
+}, { passive: true });
+['wheel', 'touchmove', 'mousedown', 'keydown'].forEach(evt => {
+    window.addEventListener(evt, unlockActiveChip, { passive: true });
+});
 window.addEventListener('resize', updateActiveChip);
 updateActiveChip();
 </script>
