@@ -686,17 +686,26 @@ body {
         object-position: left center;
     }
 
+    .container {
+        padding: 0 8px;
+    }
+
     .category-section {
-        padding: 14px;
+        padding: 8px;
     }
 
     .product-grid {
-        gap: 12px;
-        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .card-slides {
         border-radius: 12px;
+        margin-bottom: 8px;
+    }
+
+    .card-slide {
+        aspect-ratio: 3 / 4;
     }
 
     .product-name {
