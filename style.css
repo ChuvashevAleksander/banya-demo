@@ -757,16 +757,16 @@ body {
 
     .modal-dialog {
         animation: sheet-up 0.28s ease-out;
-        border-radius: 20px 20px 0 0;
+        border-radius: 0;
         bottom: 0;
         flex-direction: column;
-        height: 92vh;
+        height: auto;
         left: 0;
         max-height: none;
         max-width: none;
         overflow-x: hidden;
         overflow-y: auto;
-        top: auto;
+        top: 0;
         transform: none;
         -webkit-overflow-scrolling: touch;
         width: 100%;
@@ -787,7 +787,7 @@ body {
     }
 
     .modal-gallery {
-        border-radius: 20px 20px 0 0;
+        border-radius: 0;
         flex: 0 0 auto;
         overflow: hidden;
         padding: 0;
