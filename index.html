@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Каталог</title>
-    <link rel="stylesheet" href="style.css?v=33">
+    <link rel="stylesheet" href="style.css?v=34">
 </head>
 <body>
     <header class="site-header">
@@ -1030,7 +1030,6 @@
                 <div class="related-list" id="related-list"></div>
             </div>
             <div class="modal-footer">
-                <span class="product-price product-price--big" id="modal-price"></span>
                 <a class="modal-write" href="https://vk.me/dachnayaindustriya" target="_blank" rel="noopener">Написать</a>
             </div>
         </div>
@@ -1050,7 +1049,6 @@ const modal = document.getElementById('product-modal');
 const modalDialog = modal.querySelector('.modal-dialog');
 const modalPhoto = document.getElementById('modal-photo');
 const modalThumbs = document.getElementById('modal-thumbs');
-const modalPrice = document.getElementById('modal-price');
 const modalPriceTop = document.getElementById('modal-price-top');
 const modalCounter = document.getElementById('modal-counter');
 const modalDots = document.getElementById('modal-dots');
@@ -1147,7 +1145,6 @@ function updateVariantPrice(product) {
             && v.size === sizeSelect.value
     );
     const text = variant ? formatPrice(variant.price) + ' ₽' : '—';
-    modalPrice.textContent = text;
     modalPriceTop.textContent = text;
 }
 
@@ -1212,7 +1209,6 @@ function openProduct(product) {
     } else {
         variantsBlock.hidden = true;
         const priceText = formatPrice(product.price) + ' ₽';
-        modalPrice.textContent = priceText;
         modalPriceTop.textContent = priceText;
     }
 
