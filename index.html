@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Каталог</title>
-    <link rel="stylesheet" href="style.css?v=39">
+    <link rel="stylesheet" href="style.css?v=40">
 </head>
 <body>
     <header class="site-header">
@@ -1010,8 +1010,12 @@
                     <select class="variant-select" id="variant-brus"></select>
                 </div>
                 <div class="variant-field">
-                    <label class="variant-label" for="variant-size">Размер</label>
-                    <select class="variant-select" id="variant-size"></select>
+                    <label class="variant-label" for="variant-length">Длина</label>
+                    <select class="variant-select" id="variant-length"></select>
+                </div>
+                <div class="variant-field">
+                    <label class="variant-label" for="variant-width">Ширина</label>
+                    <select class="variant-select" id="variant-width"></select>
                 </div>
             </div>
             <div class="modal-chars" id="modal-chars" hidden>
@@ -1057,7 +1061,8 @@ const modalGallery = document.querySelector('.modal-gallery');
 const variantsBlock = document.getElementById('modal-variants');
 const equipmentSelect = document.getElementById('variant-equipment');
 const brusSelect = document.getElementById('variant-brus');
-const sizeSelect = document.getElementById('variant-size');
+const lengthSelect = document.getElementById('variant-length');
+const widthSelect = document.getElementById('variant-width');
 const charsBlock = document.getElementById('modal-chars');
 const charsList = document.getElementById('modal-chars-list');
 const descBlock = document.getElementById('desc-block');
@@ -1138,12 +1143,21 @@ function formatPrice(value) {
     return Number(value).toLocaleString('ru-RU');
 }
 
+function parseSize(size) {
+    const [length = '', width = ''] = String(size || '')
+        .split(/[×xхXХ]/)
+        .map(part => part.replace(/\s*м$/i, '').trim());
+    return { length, width };
+}
+
 function updateVariantPrice(product) {
-    const variant = product.variants.find(
-        v => v.equipment === equipmentSelect.value
+    const variant = product.variants.find(v => {
+        const dims = parseSize(v.size);
+        return v.equipment === equipmentSelect.value
             && v.brus === brusSelect.value
-            && v.size === sizeSelect.value
-    );
+            && dims.length === lengthSelect.value
+            && dims.width === widthSelect.value;
+    });
     const text = variant ? formatPrice(variant.price) + ' ₽' : '—';
     modalPriceTop.textContent = text;
 }
@@ -1199,14 +1213,18 @@ function openProduct(product) {
         variantsBlock.hidden = false;
         equipmentSelect.innerHTML = '';
         brusSelect.innerHTML = '';
-        sizeSelect.innerHTML = '';
+        lengthSelect.innerHTML = '';
+        widthSelect.innerHTML = '';
+        const dimsList = product.variants.map(v => parseSize(v.size));
         [...new Set(product.variants.map(v => v.equipment))].forEach(c => equipmentSelect.add(new Option(c, c)));
         [...new Set(product.variants.map(v => v.brus))].forEach(b => brusSelect.add(new Option(b, b)));
-        [...new Set(product.variants.map(v => v.size))].forEach(s => sizeSelect.add(new Option(s, s)));
+        [...new Set(dimsList.map(d => d.length))].filter(Boolean).forEach(l => lengthSelect.add(new Option(l, l)));
+        [...new Set(dimsList.map(d => d.width))].filter(Boolean).forEach(w => widthSelect.add(new Option(w, w)));
         updateVariantPrice(product);
         equipmentSelect.onchange = () => updateVariantPrice(product);
         brusSelect.onchange = () => updateVariantPrice(product);
-        sizeSelect.onchange = () => updateVariantPrice(product);
+        lengthSelect.onchange = () => updateVariantPrice(product);
+        widthSelect.onchange = () => updateVariantPrice(product);
     } else {
         variantsBlock.hidden = true;
         const priceText = formatPrice(product.price) + ' ₽';
