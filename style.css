@@ -461,6 +461,51 @@ body {
     margin-top: 18px;
 }
 
+.modal-variants[hidden],
+.modal-chars[hidden] {
+    display: none;
+}
+
+.modal-chars {
+    margin-top: 18px;
+}
+
+.modal-chars-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.modal-chars-list {
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 4px 14px;
+}
+
+.char-row {
+    border-bottom: 1px solid #e8e8ea;
+    display: flex;
+    font-size: 14px;
+    gap: 14px;
+    justify-content: space-between;
+    padding: 8px 0;
+}
+
+.char-row:last-child {
+    border-bottom: none;
+}
+
+.char-name {
+    color: var(--text-muted);
+    flex: 0 1 45%;
+}
+
+.char-value {
+    flex: 1 1 55%;
+    font-weight: 600;
+    text-align: right;
+}
+
 .variant-field {
     flex: 1 1 120px;
 }
