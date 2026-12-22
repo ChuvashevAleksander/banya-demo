@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Каталог</title>
-    <link rel="stylesheet" href="style.css?v=34">
+    <link rel="stylesheet" href="style.css?v=35">
 </head>
 <body>
     <header class="site-header">
@@ -1192,6 +1192,7 @@ function openProduct(product) {
     document.getElementById('modal-short').textContent = product.short_description || '';
     document.getElementById('modal-full').textContent = product.full_description || '';
     descBlock.classList.remove('desc-open');
+    modalDialog.scrollTop = 0;
     modalInfo.scrollTop = 0;
 
     if (product.variants && product.variants.length) {
@@ -1288,8 +1289,7 @@ let sheetTouchStart = null;
 
 modalDialog.addEventListener('touchstart', e => {
     if (!window.matchMedia('(max-width: 700px)').matches) return;
-    const fromGallery = e.target.closest('.modal-gallery') || e.target.closest('.sheet-handle');
-    if (!fromGallery && modalInfo.scrollTop > 0) return;
+    if (modalDialog.scrollTop > 0) return;
     sheetTouchStart = e.touches[0].clientY;
 }, { passive: true });
 

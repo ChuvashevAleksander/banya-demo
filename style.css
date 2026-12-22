@@ -743,8 +743,11 @@ body {
         left: 0;
         max-height: none;
         max-width: none;
+        overflow-x: hidden;
+        overflow-y: auto;
         top: auto;
         transform: none;
+        -webkit-overflow-scrolling: touch;
         width: 100%;
     }
 
@@ -786,6 +789,8 @@ body {
     }
 
     .modal-info {
+        flex: 0 0 auto;
+        overflow: visible;
         padding: 16px 16px 0;
     }
 
