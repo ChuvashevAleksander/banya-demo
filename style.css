@@ -905,6 +905,49 @@ body {
     transform: scale(0.95);
 }
 
+.vk-widget-call-popup {
+    background: var(--surface);
+    border-radius: 14px;
+    bottom: 0;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.18), 0 3px 10px rgba(0, 0, 0, 0.08);
+    opacity: 0;
+    padding: 10px 14px;
+    pointer-events: none;
+    position: absolute;
+    right: calc(100% + 12px);
+    transform: translateX(10px) scale(0.9);
+    transform-origin: bottom right;
+    transition: opacity 0.2s ease, transform 0.28s cubic-bezier(0.22, 1.35, 0.36, 1), visibility 0.28s;
+    visibility: hidden;
+    white-space: nowrap;
+}
+
+.vk-widget--call-open .vk-widget-call-popup {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0) scale(1);
+    visibility: visible;
+}
+
+.vk-widget-call-title {
+    color: var(--text-muted);
+    display: block;
+    font-size: 12px;
+}
+
+.vk-widget-call-number {
+    color: var(--text);
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    margin-top: 2px;
+    text-decoration: none;
+}
+
+.vk-widget-call-number:hover {
+    color: var(--accent-dark);
+}
+
 .vk-widget-toggle {
     align-items: center;
     background: linear-gradient(135deg, #2787f5, #0077ff);

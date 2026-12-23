@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Каталог</title>
-    <link rel="stylesheet" href="style.css?v=42">
+    <link rel="stylesheet" href="style.css?v=44">
 </head>
 <body>
     <header class="site-header">
@@ -1617,6 +1617,10 @@ updateActiveChip();
         </div>
     </footer>
     <div class="vk-widget" id="vk-widget">
+        <div class="vk-widget-call-popup" id="vk-widget-call-popup" role="dialog" aria-label="Телефон">
+            <span class="vk-widget-call-title">Телефон для связи</span>
+            <a class="vk-widget-call-number" href="tel:+79048333666">+7 (904) 833-36-66</a>
+        </div>
         <div class="vk-widget-popup" id="vk-widget-popup" role="dialog" aria-label="Чат ВКонтакте">
             <button class="vk-widget-close" type="button" id="vk-widget-close" aria-label="Закрыть">&times;</button>
             <div class="vk-widget-head">
@@ -1670,6 +1674,8 @@ updateActiveChip();
         const widget = document.getElementById('vk-widget');
         const toggle = document.getElementById('vk-widget-toggle');
         const closeBtn = document.getElementById('vk-widget-close');
+        const callBtn = document.querySelector('.vk-widget-call');
+        const callPopup = document.getElementById('vk-widget-call-popup');
         if (!widget || !toggle || !closeBtn) return;
 
         function setOpen(open) {
@@ -1677,18 +1683,36 @@ updateActiveChip();
             toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
         }
 
+        function setCallOpen(open) {
+            widget.classList.toggle('vk-widget--call-open', open);
+        }
+
         toggle.addEventListener('click', () => {
+            setCallOpen(false);
             setOpen(!widget.classList.contains('vk-widget--open'));
         });
         closeBtn.addEventListener('click', () => setOpen(false));
-        document.addEventListener('click', e => {
-            if (widget.classList.contains('vk-widget--open') && !widget.contains(e.target)) {
+
+        const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+        if (callBtn && callPopup && !isTouch) {
+            callBtn.addEventListener('click', e => {
+                e.preventDefault();
+                const willOpen = !widget.classList.contains('vk-widget--call-open');
                 setOpen(false);
+                setCallOpen(willOpen);
+            });
+        }
+
+        document.addEventListener('click', e => {
+            if (!widget.contains(e.target)) {
+                if (widget.classList.contains('vk-widget--open')) setOpen(false);
+                if (widget.classList.contains('vk-widget--call-open')) setCallOpen(false);
             }
         });
         document.addEventListener('keydown', e => {
-            if (e.key === 'Escape' && widget.classList.contains('vk-widget--open')) {
+            if (e.key === 'Escape') {
                 setOpen(false);
+                setCallOpen(false);
             }
         });
 
