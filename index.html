@@ -1435,9 +1435,57 @@ const chips = document.querySelectorAll('.category-tile');
 const sections = document.querySelectorAll('.category-section');
 let activeChipLocked = false;
 
+// Плавность перехода между подгруппами: длительность в мс и кривая easing
+const CATEGORY_SCROLL_DURATION = 650;
+const CATEGORY_SCROLL_EASING = t => t < 0.5
+    ? 4 * t * t * t
+    : 1 - Math.pow(-2 * t + 2, 3) / 2;
+let categoryScrollFrame = null;
+
+function cancelCategoryScroll() {
+    if (categoryScrollFrame !== null) {
+        cancelAnimationFrame(categoryScrollFrame);
+        categoryScrollFrame = null;
+    }
+}
+
+function scrollToY(targetY, duration) {
+    cancelCategoryScroll();
+    const maxY = document.documentElement.scrollHeight - window.innerHeight;
+    const clampedY = Math.max(0, Math.min(targetY, maxY));
+    const startY = window.scrollY;
+    const distance = clampedY - startY;
+    if (duration <= 0 || Math.abs(distance) < 1) {
+        window.scrollTo(0, clampedY);
+        return;
+    }
+    const startedAt = performance.now();
+    function step(now) {
+        const t = Math.min((now - startedAt) / duration, 1);
+        window.scrollTo(0, startY + distance * CATEGORY_SCROLL_EASING(t));
+        if (t < 1) {
+            categoryScrollFrame = requestAnimationFrame(step);
+        } else {
+            categoryScrollFrame = null;
+        }
+    }
+    categoryScrollFrame = requestAnimationFrame(step);
+}
+
 function navOffset() {
     const nav = document.querySelector('.category-nav');
     return (nav ? nav.offsetHeight : 0) + 8;
+}
+
+const CHIP_SCROLL_DURATION = 160;
+let chipScrollFrame = null;
+let activeChipId = null;
+
+function cancelChipScroll() {
+    if (chipScrollFrame !== null) {
+        cancelAnimationFrame(chipScrollFrame);
+        chipScrollFrame = null;
+    }
 }
 
 function scrollChipIntoView(chip) {
@@ -1445,14 +1493,40 @@ function scrollChipIntoView(chip) {
     if (!row) return;
     const chipRect = chip.getBoundingClientRect();
     const rowRect = row.getBoundingClientRect();
+    let target = null;
     if (chipRect.left < rowRect.left + 8) {
-        row.scrollBy({ left: chipRect.left - rowRect.left - 24, behavior: 'smooth' });
+        target = row.scrollLeft + (chipRect.left - rowRect.left) - 24;
     } else if (chipRect.right > rowRect.right - 8) {
-        row.scrollBy({ left: chipRect.right - rowRect.right + 24, behavior: 'smooth' });
+        target = row.scrollLeft + (chipRect.right - rowRect.right) + 24;
     }
+    if (target === null) return;
+    target = Math.max(0, Math.min(target, row.scrollWidth - row.clientWidth));
+    cancelChipScroll();
+    const start = row.scrollLeft;
+    const distance = target - start;
+    if (Math.abs(distance) < 1) return;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) {
+        row.scrollLeft = target;
+        return;
+    }
+    const startedAt = performance.now();
+    function step(now) {
+        const t = Math.min((now - startedAt) / CHIP_SCROLL_DURATION, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        row.scrollLeft = start + distance * eased;
+        if (t < 1) {
+            chipScrollFrame = requestAnimationFrame(step);
+        } else {
+            chipScrollFrame = null;
+        }
+    }
+    chipScrollFrame = requestAnimationFrame(step);
 }
 
 function setActiveChip(catId) {
+    if (catId === activeChipId) return;
+    activeChipId = catId;
     chips.forEach(c => {
         const isActive = c.dataset.cat === catId;
         c.classList.toggle('category-tile--active', isActive);
@@ -1472,7 +1546,8 @@ chips.forEach(chip => {
         activeChipLocked = true;
         setActiveChip(chip.dataset.cat);
         const top = target.getBoundingClientRect().top + window.scrollY - navOffset();
-        window.scrollTo({ top, behavior: 'smooth' });
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        scrollToY(top, reduceMotion ? 0 : CATEGORY_SCROLL_DURATION);
         history.replaceState(null, '', '#' + chip.dataset.cat);
     });
 });
@@ -1497,7 +1572,14 @@ window.addEventListener('scroll', () => {
     updateActiveChip();
 }, { passive: true });
 ['wheel', 'touchmove', 'mousedown', 'keydown'].forEach(evt => {
-    window.addEventListener(evt, unlockActiveChip, { passive: true });
+    window.addEventListener(evt, () => {
+        cancelCategoryScroll();
+        unlockActiveChip();
+    }, { passive: true });
+});
+document.querySelectorAll('.category-tiles').forEach(row => {
+    row.addEventListener('touchstart', cancelChipScroll, { passive: true });
+    row.addEventListener('pointerdown', cancelChipScroll, { passive: true });
 });
 window.addEventListener('resize', updateActiveChip);
 updateActiveChip();
