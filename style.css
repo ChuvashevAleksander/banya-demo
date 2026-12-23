@@ -872,11 +872,37 @@ body {
 
 /* Виджет чата ВКонтакте */
 .vk-widget {
+    align-items: center;
     bottom: calc(20px + env(safe-area-inset-bottom));
+    display: flex;
     font-family: inherit;
+    gap: 10px;
     position: fixed;
     right: 20px;
     z-index: 45;
+}
+
+.vk-widget-call {
+    align-items: center;
+    background: linear-gradient(135deg, #ffc928, #f0a500);
+    border-radius: 50%;
+    box-shadow: 0 10px 24px rgba(240, 165, 0, 0.36);
+    color: var(--text);
+    display: flex;
+    height: 60px;
+    justify-content: center;
+    text-decoration: none;
+    transition: transform 0.25s cubic-bezier(0.22, 1.35, 0.36, 1), box-shadow 0.25s ease;
+    width: 60px;
+}
+
+.vk-widget-call:hover {
+    box-shadow: 0 14px 30px rgba(240, 165, 0, 0.45);
+    transform: translateY(-3px) scale(1.04);
+}
+
+.vk-widget-call:active {
+    transform: scale(0.95);
 }
 
 .vk-widget-toggle {
@@ -1085,6 +1111,7 @@ body {
         right: 12px;
     }
 
+    .vk-widget-call,
     .vk-widget-toggle {
         height: 54px;
         width: 54px;
