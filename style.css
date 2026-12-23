@@ -870,6 +870,232 @@ body {
     }
 }
 
+/* Виджет чата ВКонтакте */
+.vk-widget {
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    font-family: inherit;
+    position: fixed;
+    right: 20px;
+    z-index: 45;
+}
+
+.vk-widget-toggle {
+    align-items: center;
+    background: linear-gradient(135deg, #2787f5, #0077ff);
+    border: none;
+    border-radius: 50%;
+    box-shadow: 0 10px 24px rgba(0, 119, 255, 0.38);
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    height: 60px;
+    justify-content: center;
+    position: relative;
+    transition: transform 0.25s cubic-bezier(0.22, 1.35, 0.36, 1), box-shadow 0.25s ease;
+    width: 60px;
+}
+
+.vk-widget-toggle:hover {
+    box-shadow: 0 14px 30px rgba(0, 119, 255, 0.45);
+    transform: translateY(-3px) scale(1.04);
+}
+
+.vk-widget-toggle:active {
+    transform: scale(0.95);
+}
+
+.vk-widget--open .vk-widget-toggle {
+    transform: scale(0.92);
+}
+
+.vk-widget-badge {
+    animation: vk-pulse 1.8s infinite;
+    background: #ff3b30;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    height: 14px;
+    position: absolute;
+    right: 4px;
+    top: 4px;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    width: 14px;
+}
+
+.vk-widget--open .vk-widget-badge {
+    opacity: 0;
+    transform: scale(0);
+}
+
+@keyframes vk-pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.55);
+    }
+
+    70% {
+        box-shadow: 0 0 0 8px rgba(255, 59, 48, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 59, 48, 0);
+    }
+}
+
+.vk-widget-popup {
+    background: var(--surface);
+    border-radius: 18px;
+    bottom: calc(100% + 14px);
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.2), 0 4px 12px rgba(0, 0, 0, 0.08);
+    opacity: 0;
+    padding: 18px;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    transform: translateY(14px) scale(0.88);
+    transform-origin: bottom right;
+    transition: opacity 0.22s ease, transform 0.34s cubic-bezier(0.22, 1.35, 0.36, 1), visibility 0.34s;
+    visibility: hidden;
+    width: 310px;
+}
+
+.vk-widget--open .vk-widget-popup {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+    visibility: visible;
+}
+
+.vk-widget-popup > * {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vk-widget--open .vk-widget-popup > * {
+    opacity: 1;
+    transform: none;
+}
+
+.vk-widget--open .vk-widget-popup > :nth-child(2) {
+    transition-delay: 0.06s;
+}
+
+.vk-widget--open .vk-widget-popup > :nth-child(3) {
+    transition-delay: 0.1s;
+}
+
+.vk-widget--open .vk-widget-popup > :nth-child(4) {
+    transition-delay: 0.14s;
+}
+
+.vk-widget-close {
+    background: #f0f0f3;
+    border: none;
+    border-radius: 50%;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 20px;
+    height: 28px;
+    line-height: 1;
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    transition: background 0.2s ease, color 0.2s ease;
+    width: 28px;
+}
+
+.vk-widget-close:hover {
+    background: #e4e4e8;
+    color: var(--text);
+}
+
+.vk-widget-head {
+    align-items: center;
+    display: flex;
+    gap: 10px;
+    padding-right: 30px;
+}
+
+.vk-widget-avatar {
+    align-items: center;
+    background: linear-gradient(135deg, #2787f5, #0077ff);
+    border-radius: 50%;
+    color: #fff;
+    display: flex;
+    flex: 0 0 auto;
+    height: 42px;
+    justify-content: center;
+    width: 42px;
+}
+
+.vk-widget-title {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.vk-widget-status {
+    align-items: center;
+    color: var(--text-muted);
+    display: flex;
+    font-size: 12px;
+    gap: 5px;
+    margin-top: 1px;
+}
+
+.vk-widget-dot {
+    background: #2ecc71;
+    border-radius: 50%;
+    display: inline-block;
+    height: 7px;
+    width: 7px;
+}
+
+.vk-widget-message {
+    background: var(--bg);
+    border-radius: 14px 14px 14px 4px;
+    color: var(--text);
+    font-size: 14px;
+    margin-top: 14px;
+    padding: 12px 14px;
+}
+
+.vk-widget-btn {
+    align-items: center;
+    background: linear-gradient(135deg, #2787f5, #0077ff);
+    border-radius: 12px;
+    color: #fff;
+    display: flex;
+    font-size: 15px;
+    font-weight: 700;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 14px;
+    padding: 12px 16px;
+    text-decoration: none;
+    transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.vk-widget-btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+@media (max-width: 700px) {
+    .vk-widget {
+        bottom: calc(14px + env(safe-area-inset-bottom));
+        right: 12px;
+    }
+
+    .vk-widget-toggle {
+        height: 54px;
+        width: 54px;
+    }
+
+    .vk-widget-popup {
+        padding: 16px;
+        width: min(300px, calc(100vw - 24px));
+    }
+}
+
 /* Подвал */
 .site-footer {
     background: #4a573b;
